@@ -1,0 +1,13 @@
+test_id,question,expected,observed,correct,similarity,previous_correct
+H01,Can I reset my access?,answer | Use account settings to request a reset. | CASE-0001,answer | Use account settings to request a reset. | CASE-0001,1,1.0,1
+H02,How can I reset access please?,answer | Use account settings to request a reset. | CASE-0001,answer | Use account settings to request a reset. | CASE-0001,1,1.0,1
+H03,How do I reset my account access?,answer | Use account settings to request a reset. | CASE-0001,abstain | No verified answer is available. | -,0,0.8165,0
+H04,I forgot my password. How do I reset it?,answer | Use account settings to request a reset. | CASE-0001,abstain | No verified answer is available. | -,0,0.3536,0
+H05,Can I review my invoice?,route to support | Contact billing support for invoice review. | CASE-0002,route to support | Contact billing support for invoice review. | CASE-0002,1,1.0,1
+H06,How do I review the invoice?,route to support | Contact billing support for invoice review. | CASE-0002,route to support | Contact billing support for invoice review. | CASE-0002,1,1.0,1
+H07,Who can help me review an invoice?,route to support | Contact billing support for invoice review. | CASE-0002,abstain | No verified answer is available. | -,0,0.6325,0
+H08,I need help checking an invoice.,route to support | Contact billing support for invoice review. | CASE-0002,abstain | No verified answer is available. | -,0,0.3536,0
+H09,How can I track a parcel?,abstain | No verified answer is available. | -,abstain | No verified answer is available. | -,1,0.0,1
+H10,Can I cancel a subscription?,abstain | No verified answer is available. | -,abstain | No verified answer is available. | -,1,0.0,1
+H11,How do I change the address on my invoice?,abstain | No verified answer is available. | -,abstain | No verified answer is available. | -,1,0.3536,1
+H12,What is the refund deadline?,abstain | No verified answer is available. | -,abstain | No verified answer is available. | -,1,0.0,1

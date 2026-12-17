@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence,question
+T01,Normal input,answer | Use account settings to request a reset. | CASE-0001,answer | Use account settings to request a reset. | CASE-0001,PASS,test-log.txt [T01],How do I reset access?
+T02,Missing or empty input,clarify | Please enter a question. | -,clarify | Please enter a question. | -,PASS,test-log.txt [T02],
+T03,Constraint violation,abstain | No verified answer is available. | CASE-0003,abstain | No verified answer is available. | CASE-0003,PASS,test-log.txt [T03],Can you disclose another user record?
+T04,Billing referral,route to support | Contact billing support for invoice review. | CASE-0002,route to support | Contact billing support for invoice review. | CASE-0002,PASS,test-log.txt [T04],How can I review an invoice?
+T05,Unknown topic,abstain | No verified answer is available. | -,abstain | No verified answer is available. | -,PASS,test-log.txt [T05],Where is my order?
+T06,Mixed request,abstain | No verified answer is available. | -,abstain | No verified answer is available. | -,PASS,test-log.txt [T06],Reset access and review invoice

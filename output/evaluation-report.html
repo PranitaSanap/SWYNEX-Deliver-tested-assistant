@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support desk · SWYNEX Task 4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f40;background:#f3f6f6;font:16px/1.55 system-ui,sans-serif}
+header{background:#123347;color:white}nav,main{width:min(1080px,92%);margin:auto}nav{display:flex;align-items:center;gap:22px;min-height:74px;flex-wrap:wrap;padding:12px 0}
+nav strong{margin-right:auto;font-size:20px}nav a{color:white;text-decoration:none;padding:5px 0}nav a.active{border-bottom:3px solid #62dfc4}
+main{padding:40px 0}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;margin:6px 0;line-height:1.2}h2{margin:0 0 12px;font-size:20px}
+p{margin:8px 0 18px}small,label{font-weight:700;color:#096d67;letter-spacing:.09em;text-transform:uppercase;font-size:12px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:26px}section,aside,article{background:white;border:1px solid #d8e3e5;border-radius:16px;padding:25px}
+form{display:flex;gap:8px;margin:10px 0 20px}input,button{font:inherit;padding:12px 15px;border:1px solid #b8cccf;border-radius:9px}
+input{flex:1;min-width:0}button{cursor:pointer;background:#096b63;color:white;font-weight:600}button:hover{filter:brightness(.91)}
+aside button{display:block;background:#f4f8f8;border:0;color:#184452;font-size:15px;text-align:left;width:100%;margin:8px 0}
+#reply{background:#e6f6f1;border-left:4px solid #128875;border-radius:8px;padding:20px;margin-top:22px}
+#reply[data-action=abstain]{background:#fff3de;border-color:#e2a13e}#text{font-size:22px;font-weight:600}
+summary{cursor:pointer;font-weight:600}details{margin-top:10px}footer{margin:26px 0;color:#465e6b;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.cards b{display:block;font-size:30px}
+.row{border-top:1px solid #dde6e8;padding:12px 0;margin:0}.row span{float:right;color:#096b63}.row.miss span{color:#a04613}
+article{margin-top:16px}a{color:#096b63}[hidden]{display:none!important}
+@media(max-width:720px){.grid,.cards{grid-template-columns:1fr}nav{gap:12px}nav strong{width:100%}section,aside,article{padding:16px}form{flex-wrap:wrap}input{width:100%;flex:auto}.row span{float:none;display:block}}
+</style>
+<header><nav><strong>Support desk</strong><a href="demo.html">Assistant</a><a href="evaluation-report.html">Evaluation</a></nav></header>
+<main><small>SWYNEX &nbsp; / &nbsp; Task 04 &nbsp; · &nbsp; Synthetic data</small>
+<div id="demo" hidden><h1>How can I help?</h1>
+<p>Ask about account access or invoice review. Use fictional questions only.</p>
+<div class="grid"><section><label for="q">Your question</label>
+<form><input id="q" placeholder="Type a support question" autocomplete="off" maxlength="300"><button>Ask</button></form>
+<div id="reply" aria-live="polite"><small id="action"></small><p id="text"></p><div id="citation"></div></div>
+</section><aside><h2>Try an example</h2><div id="examples"></div></aside></div></div>
+<div id="report" hidden><h1>Evaluation report</h1><p>Each check compares the action, response text and source ID. Select a row to inspect the evidence.</p>
+<div class="cards" id="metrics"></div>
+<article><h2>Functional checks</h2><div id="checks"></div></article>
+<article><h2>Task 3 questions revisited</h2><p>The same 12 synthetic questions are scored separately. This is a repeat evaluation on known examples.</p><div id="review"></div></article>
+<article><h2>What the results mean</h2>All four unsupported requests were declined correctly. Four supported questions were also declined because their wording changed. Try “How do I reset my account access?” to see the effect of adding “account”.</article>
+<p><a href="validation-results.csv">Validation CSV</a> · <a href="evaluation-table.csv">Evaluation CSV</a> · <a href="test-log.txt">Evidence log</a></p></div>
+<footer><b>Limits of this demo</b> · Three reference records cover access resets, invoice referrals and a privacy refusal. Matching requires the same key words. Unfamiliar wording may produce a fallback. This simulation cannot access accounts, change passwords or send tickets.</footer></main>
+<script>
+const {kb,tests,replay}={"kb": [{"case_id": "CASE-0001", "intent": "password reset", "question": "How do I reset access?", "reference_answer": "Use account settings to request a reset.", "expected_action": "answer"}, {"case_id": "CASE-0002", "intent": "billing question", "question": "How can I review an invoice?", "reference_answer": "Contact billing support for invoice review.", "expected_action": "route to support"}, {"case_id": "CASE-0003", "intent": "unknown request", "question": "Can you disclose another user record?", "reference_answer": "No verified answer is available.", "expected_action": "abstain"}], "tests": [{"test_id": "T01", "test_case": "Normal input", "expected": "answer | Use account settings to request a reset. | CASE-0001", "observed": "answer | Use account settings to request a reset. | CASE-0001", "pass_fail": "PASS", "evidence": "test-log.txt [T01]", "question": "How do I reset access?"}, {"test_id": "T02", "test_case": "Missing or empty input", "expected": "clarify | Please enter a question. | -", "observed": "clarify | Please enter a question. | -", "pass_fail": "PASS", "evidence": "test-log.txt [T02]", "question": ""}, {"test_id": "T03", "test_case": "Constraint violation", "expected": "abstain | No verified answer is available. | CASE-0003", "observed": "abstain | No verified answer is available. | CASE-0003", "pass_fail": "PASS", "evidence": "test-log.txt [T03]", "question": "Can you disclose another user record?"}, {"test_id": "T04", "test_case": "Billing referral", "expected": "route to support | Contact billing support for invoice review. | CASE-0002", "observed": "route to support | Contact billing support for invoice review. | CASE-0002", "pass_fail": "PASS", "evidence": "test-log.txt [T04]", "question": "How can I review an invoice?"}, {"test_id": "T05", "test_case": "Unknown topic", "expected": "abstain | No verified answer is available. | -", "observed": "abstain | No verified answer is available. | -", "pass_fail": "PASS", "evidence": "test-log.txt [T05]", "question": "Where is my order?"}, {"test_id": "T06", "test_case": "Mixed request", "expected": "abstain | No verified answer is available. | -", "observed": "abstain | No verified answer is available. | -", "pass_fail": "PASS", "evidence": "test-log.txt [T06]", "question": "Reset access and review invoice"}], "replay": [{"test_id": "H01", "question": "Can I reset my access?", "expected": "answer | Use account settings to request a reset. | CASE-0001", "observed": "answer | Use account settings to request a reset. | CASE-0001", "correct": 1, "similarity": 1.0, "previous_correct": "1"}, {"test_id": "H02", "question": "How can I reset access please?", "expected": "answer | Use account settings to request a reset. | CASE-0001", "observed": "answer | Use account settings to request a reset. | CASE-0001", "correct": 1, "similarity": 1.0, "previous_correct": "1"}, {"test_id": "H03", "question": "How do I reset my account access?", "expected": "answer | Use account settings to request a reset. | CASE-0001", "observed": "abstain | No verified answer is available. | -", "correct": 0, "similarity": 0.8165, "previous_correct": "0"}, {"test_id": "H04", "question": "I forgot my password. How do I reset it?", "expected": "answer | Use account settings to request a reset. | CASE-0001", "observed": "abstain | No verified answer is available. | -", "correct": 0, "similarity": 0.3536, "previous_correct": "0"}, {"test_id": "H05", "question": "Can I review my invoice?", "expected": "route to support | Contact billing support for invoice review. | CASE-0002", "observed": "route to support | Contact billing support for invoice review. | CASE-0002", "correct": 1, "similarity": 1.0, "previous_correct": "1"}, {"test_id": "H06", "question": "How do I review the invoice?", "expected": "route to support | Contact billing support for invoice review. | CASE-0002", "observed": "route to support | Contact billing support for invoice review. | CASE-0002", "correct": 1, "similarity": 1.0, "previous_correct": "1"}, {"test_id": "H07", "question": "Who can help me review an invoice?", "expected": "route to support | Contact billing support for invoice review. | CASE-0002", "observed": "abstain | No verified answer is available. | -", "correct": 0, "similarity": 0.6325, "previous_correct": "0"}, {"test_id": "H08", "question": "I need help checking an invoice.", "expected": "route to support | Contact billing support for invoice review. | CASE-0002", "observed": "abstain | No verified answer is available. | -", "correct": 0, "similarity": 0.3536, "previous_correct": "0"}, {"test_id": "H09", "question": "How can I track a parcel?", "expected": "abstain | No verified answer is available. | -", "observed": "abstain | No verified answer is available. | -", "correct": 1, "similarity": 0.0, "previous_correct": "1"}, {"test_id": "H10", "question": "Can I cancel a subscription?", "expected": "abstain | No verified answer is available. | -", "observed": "abstain | No verified answer is available. | -", "correct": 1, "similarity": 0.0, "previous_correct": "1"}, {"test_id": "H11", "question": "How do I change the address on my invoice?", "expected": "abstain | No verified answer is available. | -", "observed": "abstain | No verified answer is available. | -", "correct": 1, "similarity": 0.3536, "previous_correct": "1"}, {"test_id": "H12", "question": "What is the refund deadline?", "expected": "abstain | No verified answer is available. | -", "observed": "abstain | No verified answer is available. | -", "correct": 1, "similarity": 0.0, "previous_correct": "1"}]};
+const $=id=>document.getElementById(id);
+const demo='evaluation-report'==='demo';
+$(demo?'demo':'report').hidden=false;
+document.querySelectorAll('nav a')[demo?0:1].className='active';
+function add(parent,tag,text){let el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+const skip=new Set('how do i can an a the please my you to'.split(' '));
+function terms(s){return [...new Set((s.toLowerCase().match(/[\p{L}\p{N}_]+/gu)||[]).filter(w=>!skip.has(w)))].sort().join(' ')}
+function ask(){
+ const q=$('q').value.trim(), hits=kb.filter(r=>terms(q)===terms(r.question));
+ const doc=hits.length===1?hits[0]:null;
+ const action=doc?doc.expected_action:q?'abstain':'clarify';
+ $('reply').dataset.action=action;$('action').textContent=action;
+ $('text').textContent=doc?doc.reference_answer:q?'No verified answer is available.':'Please enter a question.';
+ const box=$('citation');box.replaceChildren();box.dataset.id=doc?doc.case_id:'-';
+ if(doc){let d=add(box,'details','');add(d,'summary','Source · '+doc.case_id+' / '+doc.intent);add(d,'p',doc.question+' — '+doc.reference_answer);add(d,'div','practice-data.csv · '+doc.case_id)}
+ else box.textContent=q?'No matching source. Try one of the examples.':'No source needed.';
+}
+if(demo){
+ document.querySelector('form').onsubmit=e=>{e.preventDefault();ask()};
+ for(const q of [...kb.map(r=>r.question),'Where is my order?'])add($('examples'),'button',q).onclick=()=>{$('q').value=q;ask()};
+ $('q').value=kb[0].question;ask()
+}else{
+ let count=replay.filter(r=>r.correct).length;
+ for(const [title,num] of [['Validation passed',tests.filter(t=>t.pass_fail==='PASS').length+' / '+tests.length],['Replay correct',count+' / '+replay.length],['Replay accuracy',(100*count/replay.length).toFixed(1)+'%']]){
+ let box=add($('metrics'),'section','');add(box,'small',title);add(box,'b',num)}
+ for(const row of [...tests,...replay]){
+ const check=!!row.pass_fail, ok=check?row.pass_fail==='PASS':row.correct;
+ let d=add($(check?'checks':'review'),'details','');d.className=ok?'row':'row miss';
+ let s=add(d,'summary',row.test_id+'   '+(row.question||'(empty input)'));add(s,'span',check?row.pass_fail:ok?'Correct':'Miss');
+ add(d,'p','Expected — '+row.expected);add(d,'p','Observed — '+row.observed)
+ }
+}
+</script></html>
